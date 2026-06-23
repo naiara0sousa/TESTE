@@ -1,0 +1,36 @@
+let chuvaAtiva = false;
+
+function iniciarChuvaDeCoracoes() {
+    if (chuvaAtiva) return;
+
+    chuvaAtiva = true;
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left =
+            Math.random() * window.innerWidth + "px";
+
+        heart.style.fontSize =
+            (Math.random() * 30 + 20) + "px";
+
+        heart.style.animationDuration =
+            (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+
+    }, 150);
+}
+
+function acceptProposal() {
+
+    document.getElementById("answer").innerHTML =
+        "💍 Você disse SIM! ❤️";
+
+    iniciarChuvaDeCoracoes();
+}
